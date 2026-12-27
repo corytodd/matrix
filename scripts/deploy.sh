@@ -7,7 +7,7 @@ set +a
 
 SHA=$(git rev-parse HEAD)
 
-ssh "${USER}@${HOST}" "mkdir -p ${DEST}/caddy ${DEST}/tuwunel ${DEST}/coturn ${DEST}/livekit"
+ssh "${USER}@${HOST}" "mkdir -p ${DEST}/caddy/sites ${DEST}/tuwunel ${DEST}/coturn ${DEST}/livekit"
 scp docker-compose.yml "${USER}@${HOST}:${DEST}/docker-compose.yml"
 scp caddy/Caddyfile "${USER}@${HOST}:${DEST}/caddy/Caddyfile" 2>/dev/null || true
 scp tuwunel/tuwunel.toml "${USER}@${HOST}:${DEST}/tuwunel/tuwunel.toml"

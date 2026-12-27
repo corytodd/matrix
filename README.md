@@ -130,6 +130,18 @@ sudo ./server/firewall.sh
 #!! Consider adding a firewall on your VPS in addition to this one!
 ```
 
+## Hosting other apps
+
+Caddy can proxy to other compose stacks on the same host without this repo knowing
+about them. The other stack should:
+
+1. Join the external Docker network `edge` owned by this stack
+2. Install a site block at `/opt/matrix/caddy/sites/<app>.caddy`
+3. Reload Caddy:
+   `cd /opt/matrix && docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`
+
+Keep other stacks out of `/opt/matrix`: deploys here use `--remove-orphans`.
+
 ## Key Rotation
 
 All secrets live in `/opt/matrix/.env`. To rotate:

@@ -3,3 +3,6 @@ tuwunel-data/
 
 # Generated
 caddy/Caddyfile
+
+# Installed by other stacks
+caddy/sites/*.caddy*
