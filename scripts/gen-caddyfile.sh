@@ -39,6 +39,9 @@ livekit.${DOMAIN} {
         reverse_proxy host.docker.internal:7880
     }
 }
+
+# Sites owned by other stacks on this host
+import /etc/caddy/sites/*.caddy
 EOF
 
 echo "Caddyfile written for domain: ${DOMAIN}"

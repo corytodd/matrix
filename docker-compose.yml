@@ -63,10 +63,12 @@ services:
       - "443:443"
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/sites:/etc/caddy/sites:ro
       - caddy-data:/data
       - caddy-config:/config
     networks:
       - internal
+      - edge
 
 volumes:
   tuwunel-data:
@@ -75,3 +77,6 @@ volumes:
 
 networks:
   internal:
+  # Shared with other compose stacks on this host that Caddy proxies to
+  edge:
+    name: edge
