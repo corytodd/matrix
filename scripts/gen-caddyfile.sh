@@ -22,6 +22,13 @@ ${DOMAIN} {
         ]
     }\`
 
+    # Public PGP key
+    handle /key.asc {
+        root * /srv/static
+        header Content-Type application/pgp-keys
+        file_server
+    }
+
     respond 404
 }
 

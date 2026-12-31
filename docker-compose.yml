@@ -64,6 +64,7 @@ services:
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./caddy/sites:/etc/caddy/sites:ro
+      - ./caddy/static:/srv/static:ro
       - caddy-data:/data
       - caddy-config:/config
     networks:

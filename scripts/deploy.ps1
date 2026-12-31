@@ -8,9 +8,10 @@ $Remote = "$($env:USER)@$($env:HOST)"
 $Dest = $env:DEST
 $Sha = git rev-parse HEAD
 
-ssh $Remote "mkdir -p $Dest/caddy/sites $Dest/tuwunel $Dest/coturn $Dest/livekit"
+ssh $Remote "mkdir -p $Dest/caddy/sites $Dest/caddy/static $Dest/tuwunel $Dest/coturn $Dest/livekit"
 scp docker-compose.yml "${Remote}:${Dest}/docker-compose.yml"
 scp caddy/Caddyfile "${Remote}:${Dest}/caddy/Caddyfile" 2>$null
+scp caddy/static/key.asc "${Remote}:${Dest}/caddy/static/key.asc"
 scp tuwunel/tuwunel.toml "${Remote}:${Dest}/tuwunel/tuwunel.toml"
 scp coturn/turnserver.conf "${Remote}:${Dest}/coturn/turnserver.conf"
 scp livekit/livekit.yaml "${Remote}:${Dest}/livekit/livekit.yaml"

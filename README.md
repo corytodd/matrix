@@ -142,6 +142,11 @@ about them. The other stack should:
 
 Keep other stacks out of `/opt/matrix`: deploys here use `--remove-orphans`.
 
+## PGP key
+
+`caddy/static/key.asc` is served at `https://YOUR_DOMAIN/key.asc`. Replace it with your
+own **public** key if you reuse this stack. Never put a private key in this directory.
+
 ## Key Rotation
 
 All secrets live in `/opt/matrix/.env`. To rotate:
